@@ -2022,7 +2022,7 @@
                       },
                       "mapper": {
                         "from": "share",
-                        "limit": "1",
+                        "limit": 1,
                         "filter": [
                           [
                             {
@@ -3936,7 +3936,7 @@
                       },
                       "mapper": {
                         "from": "share",
-                        "limit": "1",
+                        "limit": 1,
                         "filter": [
                           [
                             {
@@ -5657,7 +5657,7 @@
                       },
                       "mapper": {
                         "from": "share",
-                        "limit": "1",
+                        "limit": 1,
                         "filter": [
                           [
                             {
@@ -7374,7 +7374,7 @@
                       },
                       "mapper": {
                         "from": "share",
-                        "limit": "3000",
+                        "limit": 3000,
                         "filter": [
                           [
                             {
@@ -8264,7 +8264,7 @@
                       },
                       "mapper": {
                         "from": "share",
-                        "limit": "100",
+                        "limit": 100,
                         "filter": [
                           [
                             {
@@ -10063,7 +10063,7 @@
                         ]
                       },
                       "mapper": {
-                        "limit": "20",
+                        "limit": 20,
                         "timeMin": "{{32.result.inicio}}",
                         "timeMax": "{{32.result.fin}}",
                         "calendar": "YOUR_CALENDAR_ID",

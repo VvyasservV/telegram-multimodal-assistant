@@ -38,6 +38,11 @@ def test_el_escenario_pasa_la_revision(plano):
     assert revisar(plano) == []
 
 
+def test_los_limites_de_busqueda_son_numeros(plano):
+    limites = {m.id: m.mapa["limit"] for m in modulos(plano["flow"]) if "limit" in m.mapa}
+    assert limites and all(type(v) is int for v in limites.values()), limites
+
+
 def test_solo_usa_modelos_gratuitos_de_gemini(plano):
     usados = {m.mapa["model"] for m in modulos(plano["flow"]) if "model" in m.mapa}
     assert usados == {"gemini-3.5-flash-lite", "gemini-3.6-flash"}
