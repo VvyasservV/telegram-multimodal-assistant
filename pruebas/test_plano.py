@@ -87,6 +87,17 @@ def test_el_mismo_gasto_se_guarda_una_vez(plano, tipo, llamadas):
     assert filas[0]["0"] == "T7" and filas[0]["2"] == "10:00" and filas[0]["5"] == "45"
 
 
+def test_los_centavos_no_duplican_el_gasto_ni_cambian_al_corregir(plano):
+    primero = simular(plano, mensaje(), entiende("gasto", total="12.50"))
+    otra_vez = simular(plano, mensaje(numero=8), entiende("gasto", total="12.50"), primero.filas)
+    assert len(otra_vez.filas) == 1 and "ya estaba" in otra_vez.respuestas[0]
+    nada = dict.fromkeys(GASTO, "")
+    r = simular(plano, mensaje(), entiende("corregir", **{**nada, "tienda": "Otra"}), primero.filas)
+    assert (r.filas[0]["3"], r.filas[0]["5"]) == ("Otra", "12.5")
+    r = simular(plano, mensaje(), entiende("corregir", **{**nada, "total": "54.50"}), primero.filas)
+    assert r.filas[0]["5"] == "54.5" and "$54.5" in r.respuestas[0]
+
+
 def test_el_ticket_guarda_su_foto_y_lo_escrito_no(plano):
     assert simular(plano, mensaje("foto"), entiende("gasto")).filas[0]["7"] == "https://drive.example/foto"
     assert simular(plano, mensaje("texto"), entiende("gasto")).filas[0]["7"] == "-"

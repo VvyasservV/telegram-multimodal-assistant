@@ -264,7 +264,9 @@ def _ejecutar(m: dict, datos: dict, w: _Mundo) -> list[dict]:
     elif tipo == "google-sheets:updateRow":
         r.filas[int(_valor(mapa["rowNumber"], datos)) - 2] |= {k: _valor(v, datos) for k, v in mapa["values"].items()}
     elif tipo == "google-sheets:filterRows":
-        halladas = [{**f, "__ROW_NUMBER__": n} for n, f in enumerate(r.filas, 2) if _coincide(f, mapa["filter"], datos)][: int(mapa["limit"])]
+        con_formato = mapa["valueRenderOption"] == "FORMATTED_VALUE"  # una hoja en español muestra 12,5
+        leidas = [{**f, "5": _texto(f["5"]).replace(".", ",")} if con_formato else f for f in r.filas]
+        halladas = [{**f, "__ROW_NUMBER__": n} for n, f in enumerate(leidas, 2) if _coincide(f, mapa["filter"], datos)][: int(mapa["limit"])]
         return [{**f, "__IMTLENGTH__": len(halladas)} for f in halladas] or [{"__IMTLENGTH__": 0}]
     return [datos.get(m["id"], {})]
 

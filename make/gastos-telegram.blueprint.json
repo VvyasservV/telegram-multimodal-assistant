@@ -2047,7 +2047,7 @@
                         "spreadsheetId": "YOUR_SPREADSHEET_ID",
                         "tableFirstRow": "A1:CZ1",
                         "includesHeaders": true,
-                        "valueRenderOption": "FORMATTED_VALUE",
+                        "valueRenderOption": "UNFORMATTED_VALUE",
                         "dateTimeRenderOption": "FORMATTED_STRING"
                       },
                       "metadata": {
@@ -2080,7 +2080,7 @@
                             },
                             "valueRenderOption": {
                               "mode": "chose",
-                              "label": "Formatted value"
+                              "label": "Unformatted value"
                             },
                             "dateTimeRenderOption": {
                               "mode": "chose",
@@ -3951,7 +3951,7 @@
                         "spreadsheetId": "YOUR_SPREADSHEET_ID",
                         "tableFirstRow": "A1:CZ1",
                         "includesHeaders": true,
-                        "valueRenderOption": "FORMATTED_VALUE",
+                        "valueRenderOption": "UNFORMATTED_VALUE",
                         "dateTimeRenderOption": "FORMATTED_STRING"
                       },
                       "metadata": {
@@ -3984,7 +3984,7 @@
                             },
                             "valueRenderOption": {
                               "mode": "chose",
-                              "label": "Formatted value"
+                              "label": "Unformatted value"
                             },
                             "dateTimeRenderOption": {
                               "mode": "chose",
@@ -4825,7 +4825,7 @@
                                   "2": "{{ifempty(32.result.hora; 50.`2`)}}",
                                   "3": "{{ifempty(replace(32.result.tienda; \"/^[=+@-]+/\"; \"\"); 50.`3`)}}",
                                   "4": "{{ifempty(replace(32.result.descripcion; \"/^[=+@-]+/\"; \"\"); 50.`4`)}}",
-                                  "5": "{{ifempty(32.result.total; 50.`5`)}}",
+                                  "5": "{{if(32.result.total; parseNumber(32.result.total); 50.`5`)}}",
                                   "6": "{{ifempty(32.result.categoria; 50.`6`)}}"
                                 },
                                 "sheetId": "GastosDB",
@@ -5374,7 +5374,7 @@
                                 "__IMTCONN__": null
                               },
                               "mapper": {
-                                "text": "Gasto {{50.`0`}} corregido\nFecha: {{ifempty(32.result.fecha; 50.`1`)}} {{ifempty(32.result.hora; 50.`2`)}}\nTienda: {{ifempty(replace(32.result.tienda; \"/^[=+@-]+/\"; \"\"); 50.`3`)}}\nDescripción: {{ifempty(replace(32.result.descripcion; \"/^[=+@-]+/\"; \"\"); 50.`4`)}}\nTotal: ${{ifempty(32.result.total; 50.`5`)}}\nCategoría: {{ifempty(32.result.categoria; 50.`6`)}}",
+                                "text": "Gasto {{50.`0`}} corregido\nFecha: {{ifempty(32.result.fecha; 50.`1`)}} {{ifempty(32.result.hora; 50.`2`)}}\nTienda: {{ifempty(replace(32.result.tienda; \"/^[=+@-]+/\"; \"\"); 50.`3`)}}\nDescripción: {{ifempty(replace(32.result.descripcion; \"/^[=+@-]+/\"; \"\"); 50.`4`)}}\nTotal: ${{if(32.result.total; parseNumber(32.result.total); 50.`5`)}}\nCategoría: {{ifempty(32.result.categoria; 50.`6`)}}",
                                 "chatId": "{{1.message.chat.id}}",
                                 "parseMode": "",
                                 "replyMarkup": "",
@@ -5672,7 +5672,7 @@
                         "spreadsheetId": "YOUR_SPREADSHEET_ID",
                         "tableFirstRow": "A1:CZ1",
                         "includesHeaders": true,
-                        "valueRenderOption": "FORMATTED_VALUE",
+                        "valueRenderOption": "UNFORMATTED_VALUE",
                         "dateTimeRenderOption": "FORMATTED_STRING"
                       },
                       "metadata": {
@@ -5705,7 +5705,7 @@
                             },
                             "valueRenderOption": {
                               "mode": "chose",
-                              "label": "Formatted value"
+                              "label": "Unformatted value"
                             },
                             "dateTimeRenderOption": {
                               "mode": "chose",
@@ -7427,7 +7427,7 @@
                             },
                             "valueRenderOption": {
                               "mode": "chose",
-                              "label": "Formatted value"
+                              "label": "Unformatted value"
                             },
                             "dateTimeRenderOption": {
                               "mode": "chose",
@@ -8284,7 +8284,7 @@
                         "spreadsheetId": "YOUR_SPREADSHEET_ID",
                         "tableFirstRow": "A1:CZ1",
                         "includesHeaders": true,
-                        "valueRenderOption": "FORMATTED_VALUE",
+                        "valueRenderOption": "UNFORMATTED_VALUE",
                         "dateTimeRenderOption": "FORMATTED_STRING"
                       },
                       "metadata": {
@@ -8317,7 +8317,7 @@
                             },
                             "valueRenderOption": {
                               "mode": "chose",
-                              "label": "Formatted value"
+                              "label": "Unformatted value"
                             },
                             "dateTimeRenderOption": {
                               "mode": "chose",
