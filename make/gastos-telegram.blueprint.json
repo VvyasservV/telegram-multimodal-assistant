@@ -1399,7 +1399,7 @@
                         ]
                       },
                       "mapper": {
-                        "text": "{{substring(ifempty(22.result; \"No pude leer la imagen. Prueba con otra foto.\"); 0; 4000)}}",
+                        "text": "{{substring(ifempty(replace(22.result; \"/[*]{2}/g\"; \"\"); \"No pude leer la imagen. Prueba con otra foto.\"); 0; 4000)}}",
                         "chatId": "{{1.message.chat.id}}",
                         "parseMode": "",
                         "replyMarkup": "",
@@ -9346,7 +9346,7 @@
                         "__IMTCONN__": null
                       },
                       "mapper": {
-                        "text": "{{substring(74.result; 0; 4000)}}",
+                        "text": "{{substring(replace(74.result; \"/[*]{2}/g\"; \"\"); 0; 4000)}}",
                         "chatId": "{{1.message.chat.id}}",
                         "parseMode": "",
                         "replyMarkup": "",
@@ -9485,8 +9485,8 @@
                         ]
                       },
                       "mapper": {
-                        "end": "{{32.result.fin}}",
-                        "start": "{{32.result.inicio}}",
+                        "end": "{{parseDate(32.result.fin; \"YYYY-MM-DDTHH:mm:ss\"; \"America/Mexico_City\")}}",
+                        "start": "{{parseDate(32.result.inicio; \"YYYY-MM-DDTHH:mm:ss\"; \"America/Mexico_City\")}}",
                         "select": "detail",
                         "summary": "{{32.result.titulo}}",
                         "calendar": "YOUR_CALENDAR_ID",
@@ -10064,8 +10064,8 @@
                       },
                       "mapper": {
                         "limit": 20,
-                        "timeMin": "{{32.result.inicio}}",
-                        "timeMax": "{{32.result.fin}}",
+                        "timeMin": "{{parseDate(32.result.inicio; \"YYYY-MM-DDTHH:mm:ss\"; \"America/Mexico_City\")}}",
+                        "timeMax": "{{parseDate(32.result.fin; \"YYYY-MM-DDTHH:mm:ss\"; \"America/Mexico_City\")}}",
                         "calendar": "YOUR_CALENDAR_ID",
                         "singleEvents": true
                       },
@@ -10580,7 +10580,7 @@
                         ]
                       },
                       "mapper": {
-                        "text": "{{substring(ifempty(32.result.respuesta; \"No te entendí. Escribe «ayuda» para ver lo que sé hacer.\"); 0; 4000)}}",
+                        "text": "{{substring(ifempty(replace(32.result.respuesta; \"/[*]{2}/g\"; \"\"); \"No te entendí. Escribe «ayuda» para ver lo que sé hacer.\"); 0; 4000)}}",
                         "chatId": "{{1.message.chat.id}}",
                         "parseMode": "",
                         "replyMarkup": "",

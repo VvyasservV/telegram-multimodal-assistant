@@ -26,7 +26,7 @@ def mensaje(tipo="texto", de=USUARIO, chat="private", numero=7, **extra):
 
 
 def entiende(accion, **mas):
-    campos = {**GASTO, "id": "T7", "periodo": "2026-12", "respuesta": "Hola, ¿qué necesitas?", **mas}
+    campos = {**GASTO, "id": "T7", "periodo": "2026-12", "respuesta": "Hola, ¿qué necesitas?", "inicio": "2027-01-02T09:00:00", "fin": "2027-01-02T09:30:00", **mas}
     return {VOZ: {"result": "algo dicho"}, FOTO: TICKET, ENTIENDE: {"result": {"accion": accion, **campos}}, RESPONDE: {"result": "Gastaste 45."}}
 
 
@@ -147,6 +147,23 @@ def test_agenda_con_y_sin_eventos(plano):
 def test_el_recordatorio_se_crea_y_gemini_sabe_que_dia_es(plano):
     r = simular(plano, mensaje(), entiende("recordatorio"))
     assert r.eventos == 1 and HOY in r.pedidos[ENTIENDE]
+
+
+@pytest.mark.parametrize("accion", ["recordatorio", "agenda"])
+def test_el_calendario_recibe_fechas_en_hora_de_mexico(plano, accion):
+    assert simular(plano, mensaje(), entiende(accion)).horario == ("2027-01-02T15:00:00Z", "2027-01-02T15:30:00Z")
+
+
+def test_las_respuestas_de_gemini_salen_sin_negritas_de_markdown(plano):
+    consulta = entiende("consulta") | {RESPONDE: {"result": "Llevas 45.\n**Detalle:**\n* café 45\n**Fin**"}}
+    casos = [
+        (mensaje(), consulta),
+        (mensaje(), entiende("conversar", respuesta="**Hola**, son 3*4")),
+        (mensaje("foto"), entiende("gasto") | {FOTO: {"result": "**Paso 1:** 3*4 = 12"}}),
+    ]
+    for entrada, modelo in casos:
+        respuesta = simular(plano, entrada, modelo).respuestas[0]
+        assert "**" not in respuesta and "*" in respuesta
 
 
 def test_el_texto_que_empieza_con_igual_no_llega_como_formula(plano):

@@ -12,7 +12,9 @@ import re
 import sys
 from collections.abc import Iterator
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 # Gratuitos y sin fecha de apagado: https://ai.google.dev/gemini-api/docs/pricing, consultado el 1-ene-2027
 GRATUITOS = {"gemini-3.5-flash-lite", "gemini-3.6-flash"}
@@ -178,6 +180,7 @@ class Resultado:
     variables: dict[str, str] = field(default_factory=dict)
     subidas: int = 0
     eventos: int = 0
+    horario: tuple[str, str] | None = None  # inicio y fin que recibió Calendar
     llamadas: int = 0
     apagado: bool = False
 
@@ -252,7 +255,9 @@ def _ejecutar(m: dict, datos: dict, w: _Mundo) -> list[dict]:
         return [{"webViewLink": "https://drive.example/foto"}]
     elif tipo == "google-calendar:createAnEvent":
         r.eventos += 1
+        r.horario = (_fecha(mapa["start"], datos), _fecha(mapa["end"], datos))
     elif tipo == "google-calendar:searchEvents":
+        r.horario = (_fecha(mapa["timeMin"], datos), _fecha(mapa["timeMax"], datos))
         return [{**e, "__IMTLENGTH__": len(w.eventos)} for e in w.eventos] or [{"__IMTLENGTH__": 0}]
     elif tipo == "google-sheets:addRow":
         r.filas.append({k: _valor(v, datos) for k, v in mapa["values"].items()})
@@ -276,6 +281,26 @@ def _valor(plantilla: object, datos: dict) -> str:
 
 def _texto(v: object) -> str:
     return "" if v is None else f"{v:g}" if isinstance(v, float) else str(v)
+
+
+def _fecha(plantilla: str, datos: dict) -> str:
+    """Calendar rechaza el texto suelto: pide una fecha ya convertida, que Make muestra en UTC."""
+    valor = _valor(plantilla, datos)
+    if not valor.endswith("Z"):
+        raise ValueError(f"{valor!r} no es una fecha válida para Calendar")
+    return valor
+
+
+def _leer_fecha(texto: object, formato: str, zona: str) -> str:
+    if formato != "YYYY-MM-DDTHH:mm:ss":
+        raise ValueError(f"no conozco el formato {formato!r}")
+    local = datetime.strptime(_texto(texto), "%Y-%m-%dT%H:%M:%S").replace(tzinfo=ZoneInfo(zona))
+    return local.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _reemplazar(texto: object, patron: str, por: str) -> str:
+    regla, _, marcas = patron.removeprefix("/").rpartition("/")
+    return re.sub(regla, por, _texto(texto), count=0 if "g" in marcas else 1)
 
 
 def _fichas(codigo: str) -> list[tuple[str, str]]:
@@ -320,7 +345,8 @@ FUNCIONES = {
     "substring": lambda a, desde, hasta: _texto(a)[int(desde) : int(hasta)],
     "parseNumber": lambda a: float(_texto(a) or 0),
     "formatDate": lambda a, *_: a,
-    "replace": lambda a, patron, por: re.sub(patron.strip("/"), por, _texto(a)),
+    "parseDate": _leer_fecha,
+    "replace": lambda a, patron, por: _reemplazar(a, patron, por) if patron.startswith("/") else _texto(a).replace(patron, por, 1),
 }
 
 
