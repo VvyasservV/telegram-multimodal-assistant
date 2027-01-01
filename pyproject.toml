@@ -1,0 +1,15 @@
+[project]
+name = "asistente-telegram"
+version = "0.1.0"
+description = "Revisión y pruebas del escenario de Make"
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9"]
+
+[tool.pytest.ini_options]
+testpaths = ["pruebas"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 180
